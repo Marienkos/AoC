@@ -7,6 +7,7 @@ prodPair (x,y) = x*y
 allPairs :: [Int] -> [(Int, Int)]
 allPairs l = [(x,y) | x <- l, y <- l]
 
+solve :: String -> Int
 solve = prodPair . (!! 0) . filter (isRightSum) . allPairs . map read . lines
 
 main :: IO ()
