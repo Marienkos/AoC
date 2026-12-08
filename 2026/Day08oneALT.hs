@@ -36,6 +36,7 @@ check clgt (x:xs)
     | x > clgt = True
     | otherwise = check clgt xs
 
+safeNewPos :: Int -> Int -> Int
 safeNewPos clgt n
     | n > clgt = newPos clgt n
     | otherwise = n
