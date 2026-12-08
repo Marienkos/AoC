@@ -19,10 +19,13 @@ parse x = Input {
 blk :: Int -> [Int]
 blk n = [n..2*n-1]
 
-posToBlk :: Int -> Int -> Int
-posToBlk n p
-    | div (n * (n+1)) 2 >= p = n
-    | otherwise = posToBlk (n+1) p
+isqrt :: Int -> Int
+isqrt = floor . sqrt . (fromIntegral :: Int -> Double)
+
+posToBlk :: Int -> Int
+posToBlk p
+  | p <= 1    = 1
+  | otherwise = (isqrt (8*p - 7) + 1) `div` 2
 
 newPos :: Int -> Int -> Int
 newPos clgt n
