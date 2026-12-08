@@ -55,5 +55,8 @@ recode x n = (seed x) !! (n-1)
 get :: Input -> String
 get x = map (recode x) $ passPos (cglt x) [psrt x..psrt x + plgt x - 1]
 
+solve :: [Char] -> String
+solve = get . parse . decode
+
 main :: IO ()
-main = readFile "input.txt" >>= print . get . parse . decode
+main = readFile "input.txt" >>= print . solve
